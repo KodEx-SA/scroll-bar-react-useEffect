@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 export default function ScrollProgressPage() {
   const [progress, setProgress] = useState(0);
 
@@ -13,6 +13,17 @@ export default function ScrollProgressPage() {
   // 3. Add an event listener for "scroll" on the window
   // 4. Something to consider: Should this run once or every time something changes? (Check dependencies)
   // 5. Don't forget to remove the event listener when component unmounts (cleanup)
+
+  useEffect(() => {
+    document.addEventListener("scroll", (e) => {
+      const scrolled = window.scrollY; // How far the user has scrolled
+      const docHeight = document.body.scrollHeight; // Total height of the document
+      const winHeight = window.innerHeight; // Height of the visible window
+      const maxScrollableDistance = docHeight - winHeight; // Maximum scrollable distance
+      const scrolledPercentage = (scrolled / maxScrollableDistance) * 100;
+    },
+  )}, []);
+  
 
   return (
     <div>
